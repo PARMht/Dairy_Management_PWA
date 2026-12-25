@@ -4,70 +4,66 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Offline-first dairy delivery management, billing & ledger app." />
+    <meta name="description" content="Offline-first dairy delivery management, billing &amp; ledger app." />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
     <title>Dairy Manager</title>
 
     <style>
-      /* ── Splash Screen ───────────────────────────── */
+      /* ── Splash Screen — Canvas Liquid Fill ────────── */
       #splash {
         position: fixed;
         inset: 0;
         z-index: 9999;
-        background: #FFF8F0; /* --color-surface cream */
+        background: #563826; /* Buttery Caramel dark brown */
         display: flex;
         align-items: center;
         justify-content: center;
+        overflow: hidden;
       }
 
-      #splash-milk {
+      #splash-canvas {
         position: absolute;
         inset: 0;
-        background: #FFF8F0;
-        clip-path: polygon(100% 100%, 100% 100%, 100% 100%, 100% 100%);
-        animation: milkPour 1.8s cubic-bezier(0.4, 0, 0.2, 1) forwards;
-      }
-
-      @keyframes milkPour {
-        0%   { clip-path: polygon(100% 100%, 100% 100%, 100% 100%, 100% 100%); }
-        15%  { clip-path: polygon(85% 100%, 100% 100%, 100% 85%, 95% 90%); }
-        35%  { clip-path: polygon(60% 100%, 100% 100%, 100% 55%, 70% 65%, 50% 75%); }
-        55%  { clip-path: polygon(25% 100%, 100% 100%, 100% 25%, 60% 35%, 30% 50%, 15% 70%); }
-        75%  { clip-path: polygon(0% 100%, 100% 100%, 100% 8%, 70% 12%, 40% 18%, 10% 25%, 0% 40%); }
-        90%  { clip-path: polygon(0% 100%, 100% 100%, 100% 0%, 70% 2%, 40% 5%, 10% 3%, 0% 8%); }
-        100% { clip-path: polygon(0% 100%, 100% 100%, 100% 0%, 0% 0%); }
+        z-index: 1;
+        display: block;
       }
 
       #splash-brand {
         position: relative;
-        z-index: 1;
+        z-index: 2;
         display: flex;
         flex-direction: column;
         align-items: center;
         gap: 8px;
         opacity: 0;
         transform: scale(0.9);
-        animation: brandReveal 0.8s cubic-bezier(0.22, 1, 0.36, 1) 1.6s forwards;
+        /* Animation triggered by JS at ~70% fill */
       }
 
       .splash-icon {
         font-size: 3.5rem;
-        filter: drop-shadow(0 4px 8px rgba(107, 58, 31, 0.15));
+        filter: drop-shadow(0 4px 8px rgba(86, 56, 38, 0.16));
       }
 
       .splash-title {
         font-family: 'Fredoka', system-ui, sans-serif;
         font-size: 1.8rem;
         font-weight: 700;
-        color: #6B3A1F; /* --color-brand-600 cocoa */
-        letter-spacing: -0.02em;
+        color: #FFFFFF;
+        letter-spacing: 0;
+        /* Color transition triggered by JS at ~70% fill */
       }
 
       @keyframes brandReveal {
         from { opacity: 0; transform: scale(0.9); }
         to   { opacity: 1; transform: scale(1); }
+      }
+
+      @keyframes titleColorReveal {
+        from { color: #FFFFFF; }
+        to   { color: #563826; }
       }
 
       /* Fade out entire splash */
@@ -87,9 +83,8 @@
     </style>
   </head>
   <body>
-    <!-- Milk Pour Splash Screen (session-gated) -->
     <div id="splash" aria-hidden="true">
-      <div id="splash-milk"></div>
+      <canvas id="splash-canvas"></canvas>
       <div id="splash-brand">
         <span class="splash-icon">🥛</span>
         <span class="splash-title">Dairy Manager</span>
@@ -100,6 +95,82 @@
       // Skip splash on repeat visits within same session
       if (sessionStorage.getItem('splash_shown')) {
         document.getElementById('splash').remove();
+      } else {
+        // ── Canvas Liquid Fill Animation ──────────────────
+        (function() {
+          var splash = document.getElementById('splash');
+          if (!splash) return;
+
+          var canvas = document.getElementById('splash-canvas');
+          var ctx = canvas.getContext('2d');
+          var brand = document.getElementById('splash-brand');
+
+          function resize() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+          }
+          window.addEventListener('resize', resize);
+          resize();
+
+          var time = 0;
+          var fillPct = 0;
+          var fillSpeed = 0.005;  // ~3.3s to fill at 60fps
+          var brandRevealed = false;
+
+          function animate() {
+            window.__splashAnimFrameId = requestAnimationFrame(animate);
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            if (fillPct < 1.15) {
+              fillPct += fillSpeed;
+            }
+
+            // Brand reveal at ~70% fill
+            if (fillPct >= 0.70 && !brandRevealed) {
+              brandRevealed = true;
+              brand.style.animation = 'brandReveal 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards';
+              var title = brand.querySelector('.splash-title');
+              if (title) {
+                title.style.animation = 'titleColorReveal 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards';
+              }
+            }
+
+            var fillH = canvas.height - (canvas.height * fillPct);
+
+            // Background wave (moving right) — adds depth
+            ctx.beginPath();
+            ctx.moveTo(0, canvas.height);
+            for (var x = 0; x <= canvas.width + 20; x += 10) {
+              ctx.lineTo(x, fillH + Math.sin(x * 0.005 - time) * 20);
+            }
+            ctx.lineTo(canvas.width + 20, canvas.height);
+            ctx.lineTo(0, canvas.height);
+            ctx.closePath();
+            ctx.fillStyle = 'rgba(255, 252, 245, 0.15)';
+            ctx.fill();
+
+            // Foreground wave (moving left) — main cream liquid with gradient
+            ctx.beginPath();
+            ctx.moveTo(0, canvas.height);
+            for (var x2 = 0; x2 <= canvas.width + 20; x2 += 10) {
+              ctx.lineTo(x2, fillH + Math.sin(x2 * 0.007 + time + 2) * 12);
+            }
+            ctx.lineTo(canvas.width + 20, canvas.height);
+            ctx.lineTo(0, canvas.height);
+            ctx.closePath();
+
+            // Cream gradient for depth
+            var gradient = ctx.createLinearGradient(0, fillH, 0, canvas.height);
+            gradient.addColorStop(0, '#FFFCF5');  // lighter cream at wave surface
+            gradient.addColorStop(1, '#FFF9F0');  // slightly warmer at bottom
+            ctx.fillStyle = gradient;
+            ctx.fill();
+
+            time += 0.04;
+          }
+
+          animate();
+        })();
       }
     </script>
 

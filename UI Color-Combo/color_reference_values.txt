@@ -1,0 +1,1 @@
+butteryCaramel: { name: 'Buttery Caramel', bg: '#FFFCF5', primary: '#D59D53', secondary: '#B9803C', text: '#563826', textMuted: '#8F6A54', cardBg: '#FFFFFF', listBg: '#FFF9F0', listHover: '#FCECD2' },

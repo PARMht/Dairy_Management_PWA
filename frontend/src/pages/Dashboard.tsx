@@ -124,6 +124,7 @@ function CarouselCard({ slides }: CarouselCardProps) {
               minWidth: '100%',
               scrollSnapAlign: 'start',
               flexShrink: 0,
+              overflow: 'hidden',
             }}
           >
             {slide}
@@ -179,7 +180,7 @@ function SlideContent({
           width: '36px',
           height: '36px',
           borderRadius: '50%',
-          backgroundColor: 'var(--color-brand-50)',
+          backgroundColor: 'var(--color-list-bg)',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
@@ -195,6 +196,9 @@ function SlideContent({
           fontWeight: 700,
           color: 'var(--color-text)',
           lineHeight: 1.1,
+          overflow: 'hidden',
+          textOverflow: 'ellipsis',
+          whiteSpace: 'nowrap',
         }}
       >
         {value}
@@ -224,7 +228,8 @@ function SummaryCard({ children }: { children: React.ReactNode }) {
         boxShadow: '0 2px 8px var(--color-shadow)',
         display: 'flex',
         flexDirection: 'column',
-        minHeight: '140px',
+        height: '150px',
+        overflow: 'hidden',
       }}
     >
       {children}
@@ -507,7 +512,7 @@ export default function Dashboard() {
                 gap: '10px',
                 width: '100%',
                 padding: '14px 16px',
-                backgroundColor: 'var(--color-brand-50)',
+                backgroundColor: 'var(--color-list-bg)',
                 border: '1px solid var(--color-brand-200)',
                 borderRadius: '12px',
                 cursor: 'pointer',
@@ -519,10 +524,10 @@ export default function Dashboard() {
                 transition: 'background-color 150ms, transform 100ms',
               }}
               onMouseEnter={e => {
-                (e.currentTarget as HTMLButtonElement).style.backgroundColor = 'var(--color-brand-100)';
+                (e.currentTarget as HTMLButtonElement).style.backgroundColor = 'var(--color-list-hover)';
               }}
               onMouseLeave={e => {
-                (e.currentTarget as HTMLButtonElement).style.backgroundColor = 'var(--color-brand-50)';
+                (e.currentTarget as HTMLButtonElement).style.backgroundColor = 'var(--color-list-bg)';
               }}
               onMouseDown={e => {
                 (e.currentTarget as HTMLButtonElement).style.transform = 'scale(0.98)';

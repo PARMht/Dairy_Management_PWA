@@ -4,13 +4,17 @@ const { getISTDateString } = require('../utils/ist');
 
 exports.getCustomers = async (req, res) => {
   try {
-    const isSubscriber = req.query.is_subscriber === 'true';
+    const rawFilter = req.query.is_subscriber;
+    let query =
+      'SELECT id AS customer_id, name, phone, is_subscriber, is_active, created_at, updated_at FROM Customers WHERE is_active = TRUE';
+    const params = [];
 
-    // Parameterized query to prevent SQL injection, explicitly filtering for active customers
-    const [rows] = await pool.query(
-      'SELECT * FROM Customers WHERE is_subscriber = ? AND is_active = TRUE',
-      [isSubscriber]
-    );
+    if (rawFilter === 'true' || rawFilter === 'false') {
+      query += ' AND is_subscriber = ?';
+      params.push(rawFilter === 'true');
+    }
+
+    const [rows] = await pool.query(query, params);
     res.json(rows);
   } catch (error) {
     console.error('Error fetching customers:', error);

@@ -207,7 +207,7 @@ function LogCard({ entry, onSaved }: LogCardProps) {
                 fontWeight: 900,
                 fontSize: '1.1rem',
                 color: 'var(--color-brand-400)',
-                letterSpacing: '-0.01em',
+                letterSpacing: 0,
               }}
             >
               {fmt(entry.total_charge)}
@@ -287,7 +287,7 @@ function LogCard({ entry, onSaved }: LogCardProps) {
                 border: 'none',
                 cursor: saving ? 'not-allowed' : 'pointer',
                 backgroundColor: 'var(--color-brand-600)',
-                color: '#ffffff',
+                color: 'var(--color-on-brand)',
                 transition: 'all 0.15s',
                 opacity: saving ? 0.5 : 1,
               }}
@@ -434,7 +434,7 @@ export default function LogHistory() {
           style={{
             fontSize: '1.875rem',
             fontWeight: 800,
-            letterSpacing: '-0.02em',
+            letterSpacing: 0,
             color: 'var(--color-text)',
           }}
         >

@@ -37,11 +37,25 @@ app.use('/api/logs', logRoutes);
 app.use('/api/payments', paymentRoutes);
 app.use('/api/products', productRoutes);
 app.use('/api/billing', billingRoutes);
-// ── Serve frontend build (for sharing via ngrok/tunnel) ─────
-app.use(express.static(path.join(__dirname, '..', 'frontend', 'dist')));
-app.get(/.*/, (req, res) => {
-  res.sendFile(path.join(__dirname, '..', 'frontend', 'dist', 'index.html'));
-});
+// ── Root & optional single-port frontend serving ─────────────
+// By default the backend runs purely as an API server on PORT (5000),
+// separate from the Vite dev server on 5173.
+// Set SERVE_FRONTEND=true (e.g. for ngrok/single-port deployment) to also
+// serve the built React PWA from ../frontend/dist.
+if (process.env.SERVE_FRONTEND === 'true') {
+  const distPath = path.join(__dirname, '..', 'frontend', 'dist');
+  app.use(express.static(distPath));
+  app.get(/.*/, (_req, res) => {
+    res.sendFile(path.join(distPath, 'index.html'));
+  });
+} else {
+  app.get('/', (_req, res) => {
+    res.json({ service: 'Dairy Management API', status: 'running' });
+  });
+  app.use((_req, res) => {
+    res.status(404).json({ error: 'Route not found' });
+  });
+}
 
 // ── Global error handler ─────────────────────────────────────
 app.use((err, _req, res, _next) => {

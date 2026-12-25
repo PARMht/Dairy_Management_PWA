@@ -76,7 +76,7 @@ function SummaryBar({ billed, paid, pending }: SummaryBarProps) {
               fontSize: '1.25rem',
               fontWeight: 900,
               color,
-              letterSpacing: '-0.02em',
+              letterSpacing: 0,
             }}
           >
             {fmt(value)}
@@ -159,7 +159,7 @@ function BillCard({ entry, monthLabel: mLabel }: BillCardProps) {
             borderRadius: '9999px',
             fontSize: '0.7rem',
             fontWeight: 700,
-            backgroundColor: 'var(--color-brand-50)',
+            backgroundColor: 'var(--color-list-bg)',
             color: 'var(--color-muted)',
             whiteSpace: 'nowrap',
           }}
@@ -253,8 +253,8 @@ function BillCard({ entry, monthLabel: mLabel }: BillCardProps) {
             fontWeight: 700,
             fontSize: '0.8rem',
             textDecoration: 'none',
-            backgroundColor: 'rgba(37,211,102,0.15)',
-            color: '#25d366',
+            backgroundColor: 'var(--color-whatsapp-bg)',
+            color: 'var(--color-whatsapp)',
             border: '1px solid rgba(37,211,102,0.3)',
             transition: 'all 0.15s',
             whiteSpace: 'nowrap',
@@ -339,7 +339,7 @@ export default function MonthlyBilling() {
           style={{
             fontSize: '1.875rem',
             fontWeight: 800,
-            letterSpacing: '-0.02em',
+            letterSpacing: 0,
             color: 'var(--color-text)',
           }}
         >

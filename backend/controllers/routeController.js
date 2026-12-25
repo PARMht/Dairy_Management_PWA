@@ -14,7 +14,7 @@ exports.getRoute = async (req, res) => {
     const [rows] = await pool.query(`
       SELECT 
         c.id AS customer_id,
-        c.name AS customer_name,
+        c.name AS name,
         c.phone,
         s.product_id,
         p.name AS product_name,

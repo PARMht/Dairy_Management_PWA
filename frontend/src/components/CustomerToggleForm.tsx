@@ -458,7 +458,7 @@ export default function CustomerToggleForm({ onSuccess }: CustomerToggleFormProp
                       onClick={() => handleSuggestionSelect(s)}
                       className={
                         'w-full text-left px-3.5 py-3 flex items-center justify-between gap-3 ' +
-                        'hover:bg-[var(--color-surface-3)] transition-colors group'
+                        'hover:bg-[var(--color-list-hover)] transition-colors group'
                       }
                     >
                       <div>
@@ -521,8 +521,8 @@ export default function CustomerToggleForm({ onSuccess }: CustomerToggleFormProp
                   className={[
                     'px-4 py-2 rounded-lg text-xs font-semibold transition-all duration-150',
                     fields.is_subscriber === value
-                      ? 'bg-[var(--color-brand-600)] text-white shadow-md'
-                      : 'text-[var(--color-muted)] hover:text-[var(--color-text)] hover:bg-[var(--color-surface-3)]',
+                      ? 'bg-[var(--color-brand-600)] text-[var(--color-on-brand)] shadow-md'
+                      : 'text-[var(--color-muted)] hover:text-[var(--color-text)] hover:bg-[var(--color-list-hover)]',
                   ].join(' ')}
                 >
                   {t(labelKey)}
@@ -641,7 +641,7 @@ export default function CustomerToggleForm({ onSuccess }: CustomerToggleFormProp
                 'shadow-[0_4px_12px_var(--color-shadow-lg)] active:scale-[0.98]',
                 mode === 'reactivation'
                   ? 'bg-[var(--color-warning)] hover:opacity-90 disabled:opacity-50 text-[var(--color-text)]'
-                  : 'bg-[var(--color-brand-600)] hover:bg-[var(--color-brand-500)] disabled:opacity-50 text-white',
+                  : 'bg-[var(--color-brand-600)] hover:bg-[var(--color-brand-500)] disabled:opacity-50 text-[var(--color-on-brand)]',
                 'disabled:cursor-not-allowed',
               ].join(' ')}
             >

@@ -5,6 +5,14 @@ import { VitePWA } from 'vite-plugin-pwa'
 
 // https://vite.dev/config/
 export default defineConfig({
+  server: {
+    proxy: {
+      '/api': {
+        target: 'http://localhost:5000',
+        changeOrigin: true,
+      },
+    },
+  },
   plugins: [
     react(),
     tailwindcss(),
@@ -26,8 +34,8 @@ export default defineConfig({
         start_url: '/',
         display: 'standalone',
         orientation: 'portrait',
-        theme_color: '#FFF8F0',       // --color-surface (cream)
-        background_color: '#FFF8F0',  // --color-surface (cream)
+        theme_color: '#FFFCF5',       // --color-surface (Buttery Caramel bg)
+        background_color: '#FFFCF5',  // --color-surface (Buttery Caramel bg)
         icons: [
           {
             src: 'favicon.svg',

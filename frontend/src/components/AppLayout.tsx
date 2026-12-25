@@ -24,13 +24,13 @@ const MORE_ROUTES = ['/customers', '/products', '/subscribers', '/logs'];
  * react-router-dom's <Outlet />.
  *
  * Layout structure:
- *   ┌──────────────────────────────────────────────┐
- *   │  🥛 Dairy Manager                 🟢 Online │  ← minimal top bar
- *   ├──────────────────────────────────────────────┤
- *   │              Page Content (scrollable)        │
- *   ├──────────────────────────────────────────────┤
- *   │   🏠       🥛       💰       🧾       ⋯    │  ← bottom tabs
- *   └──────────────────────────────────────────────┘
+ * ┌──────────────────────────────────────────────┐
+ * │  🥛 Dairy Manager                 🟢 Online │  ← minimal top bar
+ * ├──────────────────────────────────────────────┤
+ * │              Page Content (scrollable)        │
+ * ├──────────────────────────────────────────────┤
+ * │   🏠       🥛       💰       🧾       ⋯    │  ← bottom tabs
+ * └──────────────────────────────────────────────┘
  *
  * Styling: exclusively via CSS variables defined in index.css.
  */
@@ -337,7 +337,7 @@ export default function AppLayout() {
                       transition: 'all 0.15s',
                       fontFamily: 'inherit',
                       backgroundColor: currentLang === code ? 'var(--color-brand-600)' : 'transparent',
-                      color: currentLang === code ? '#ffffff' : 'var(--color-muted)',
+                      color: currentLang === code ? 'var(--color-on-brand)' : 'var(--color-muted)',
                     }}
                   >
                     {label}
@@ -388,7 +388,7 @@ function TabContent({
 }) {
   return (
     <>
-      <span style={{ fontSize: '1.4rem', lineHeight: 1 }} aria-hidden="true">
+      <span className="tab-icon" style={{ fontSize: '1.4rem', lineHeight: 1 }} aria-hidden="true">
         {emoji}
       </span>
       {/* Active indicator dot */}

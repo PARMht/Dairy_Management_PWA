@@ -1,48 +1,65 @@
 @import "tailwindcss";
 
-/* ─── Design Tokens: Light Dairy Theme (Cocoa + Cream) ──── */
+/* Design Tokens: Buttery Caramel */
 :root {
-  /* Brand — Dark Cocoa */
-  --color-brand-50:  #FDF6EE;
-  --color-brand-100: #F0E4D4;
-  --color-brand-200: #E0C9A8;
-  --color-brand-300: #C4A07A;
-  --color-brand-400: #A67B5B;
-  --color-brand-500: #8B5A3C;
-  --color-brand-600: #6B3A1F;
-  --color-brand-700: #4A2C17;
+  /* Palette */
+  --buttery-caramel-bg: #FFFCF5;
+  --buttery-caramel-primary: #D59D53;
+  --buttery-caramel-secondary: #B9803C;
+  --buttery-caramel-text: #563826;
+  --buttery-caramel-text-muted: #8F6A54;
+  --buttery-caramel-card-bg: #FFFFFF;
+  --buttery-caramel-list-bg: #FFF9F0;
+  --buttery-caramel-list-hover: #FCECD2;
+
+  /* Brand - Buttery Caramel */
+  --color-brand-50:  var(--buttery-caramel-bg);
+  --color-brand-100: var(--buttery-caramel-list-bg);
+  --color-brand-200: var(--buttery-caramel-list-hover);
+  --color-brand-300: #E7BD82;
+  --color-brand-400: var(--buttery-caramel-primary);
+  --color-brand-500: var(--buttery-caramel-primary);
+  --color-brand-600: var(--buttery-caramel-secondary);
+  --color-brand-700: #96622E;
 
   /* Surfaces — Cream & White */
-  --color-surface:   #FFF8F0;
-  --color-surface-2: #FFFFFF;
-  --color-surface-3: #F0E6D6;
+  --color-surface:   var(--buttery-caramel-bg);
+  --color-surface-2: var(--buttery-caramel-card-bg);
+  --color-surface-3: var(--buttery-caramel-list-bg);
+  --color-list-bg:   var(--buttery-caramel-list-bg);
+  --color-list-hover: var(--buttery-caramel-list-hover);
+  --color-border:    #F0DEC8;
 
   /* Text */
-  --color-text:      #2C3335;
-  --color-muted:     #8B7E74;
+  --color-text:      var(--buttery-caramel-text);
+  --color-muted:     var(--buttery-caramel-text-muted);
 
   /* Semantic */
-  --color-success:    #16A34A;
-  --color-success-bg: #F0FDF4;
-  --color-danger:     #DC2626;
-  --color-danger-bg:  #FEF2F2;
-  --color-warning:    #D97706;
-  --color-warning-bg: #FFFBEB;
+  --color-success:    #10B981;
+  --color-success-bg: #ECFDF5;
+  --color-danger:     #F24860;
+  --color-danger-bg:  #FFF1F3;
+  --color-warning:    var(--buttery-caramel-secondary);
+  --color-warning-bg: var(--buttery-caramel-list-bg);
+
+  /* Third-party brand */
+  --color-whatsapp:    #25D366;
+  --color-whatsapp-bg: rgba(37, 211, 102, 0.15);
 
   /* Shift badges — semantic colors for morning/afternoon/evening */
-  --color-info:       #2563EB;
-  --color-info-bg:    rgba(37, 99, 235, 0.10);
-  --color-violet:     #7C3AED;
-  --color-violet-bg:  rgba(124, 58, 237, 0.10);
+  --color-info:       #3B82F6;
+  --color-info-bg:    rgba(59, 130, 246, 0.10);
+  --color-violet:     var(--buttery-caramel-text);
+  --color-violet-bg:  rgba(86, 56, 38, 0.08);
 
   /* On-brand text (for white text on brand/danger backgrounds) */
   --color-on-brand:   #ffffff;
 
   /* Utility */
-  --color-shadow:    rgba(139, 90, 60, 0.06);
-  --color-shadow-lg: rgba(139, 90, 60, 0.12);
-  --color-overlay:   rgba(44, 51, 53, 0.4);
-  --color-cream:     #FFF8F0;
+  --color-shadow:    rgba(86, 56, 38, 0.08);
+  --color-shadow-lg: rgba(86, 56, 38, 0.16);
+  --color-overlay:   rgba(86, 56, 38, 0.42);
+  --color-cream:     var(--buttery-caramel-bg);
 }
 
 /* ─── Global: Mobile Swipe Fix + Base ────────────────────── */

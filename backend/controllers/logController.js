@@ -54,7 +54,7 @@ exports.bulkCreateLogs = async (req, res) => {
     );
 
     await connection.commit();
-    res.status(201).json({ message: `Successfully inserted \${logs.length} daily logs`, sync_id });
+    res.status(201).json({ message: `Successfully inserted ${logs.length} daily logs`, sync_id });
   } catch (error) {
     await connection.rollback();
     console.error('Error in bulk insert:', error);

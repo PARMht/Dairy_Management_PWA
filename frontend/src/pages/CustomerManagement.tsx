@@ -35,7 +35,7 @@ export default function CustomerManagement() {
           style={{
             fontSize: '1.875rem',
             fontWeight: 800,
-            letterSpacing: '-0.025em',
+            letterSpacing: 0,
             color: 'var(--color-text)',
             margin: 0,
           }}

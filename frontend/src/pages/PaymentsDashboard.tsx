@@ -63,7 +63,7 @@ function MethodToggle({ value, onChange }: MethodToggleProps) {
             cursor: 'pointer',
             transition: 'all 0.15s',
             backgroundColor: value === m ? 'var(--color-brand-600)' : 'transparent',
-            color: value === m ? '#ffffff' : 'var(--color-muted)',
+            color: value === m ? 'var(--color-on-brand)' : 'var(--color-muted)',
           }}
         >
           {m === 'Cash' ? '💵 Cash' : '📱 UPI'}
@@ -274,7 +274,7 @@ export default function PaymentsDashboard() {
           style={{
             fontSize: '1.875rem',
             fontWeight: 800,
-            letterSpacing: '-0.02em',
+            letterSpacing: 0,
             color: 'var(--color-text)',
           }}
         >
@@ -391,7 +391,7 @@ export default function PaymentsDashboard() {
                         Number(balance.pending_amount) > 0
                           ? 'var(--color-warning)'
                           : 'var(--color-brand-400)',
-                      letterSpacing: '-0.02em',
+                      letterSpacing: 0,
                     }}
                   >
                     {fmt(balance.pending_amount)}
@@ -420,7 +420,7 @@ export default function PaymentsDashboard() {
                       border: 'none',
                       cursor: submitting ? 'not-allowed' : 'pointer',
                       backgroundColor: 'var(--color-brand-600)',
-                      color: '#ffffff',
+                      color: 'var(--color-on-brand)',
                       transition: 'all 0.15s',
                       opacity: submitting ? 0.5 : 1,
                       whiteSpace: 'nowrap',
@@ -525,7 +525,7 @@ export default function PaymentsDashboard() {
                     border: 'none',
                     cursor: submitting || !amount ? 'not-allowed' : 'pointer',
                     backgroundColor: 'var(--color-brand-600)',
-                    color: '#ffffff',
+                    color: 'var(--color-on-brand)',
                     transition: 'all 0.15s',
                     opacity: submitting || !amount ? 0.5 : 1,
                   }}

@@ -59,7 +59,7 @@ function ProductCard({ product, onEdit, onDeactivate }: ProductCardProps) {
             fontSize: '1.5rem',
             fontWeight: 900,
             color: 'var(--color-brand-400)',
-            letterSpacing: '-0.02em',
+            letterSpacing: 0,
           }}
         >
           ₹{Number(product.current_price).toFixed(2)}
@@ -285,7 +285,7 @@ function ProductForm({ initial, onSave, onCancel, saving }: ProductFormProps) {
               border: 'none',
               outline: 'none',
               minWidth: 0,
-              letterSpacing: '-0.02em',
+              letterSpacing: 0,
             }}
             required
           />
@@ -305,7 +305,7 @@ function ProductForm({ initial, onSave, onCancel, saving }: ProductFormProps) {
               border: 'none',
               cursor: 'pointer',
               backgroundColor: 'var(--color-brand-600)',
-              color: '#ffffff',
+              color: 'var(--color-on-brand)',
               fontSize: '1.25rem',
               fontWeight: 800,
               display: 'flex',
@@ -334,7 +334,7 @@ function ProductForm({ initial, onSave, onCancel, saving }: ProductFormProps) {
             border: 'none',
             cursor: saving ? 'not-allowed' : 'pointer',
             backgroundColor: 'var(--color-brand-600)',
-            color: '#ffffff',
+            color: 'var(--color-on-brand)',
             transition: 'all 0.15s',
             opacity: saving ? 0.5 : 1,
           }}
@@ -475,7 +475,7 @@ export default function ProductManagement() {
             style={{
               fontSize: '1.875rem',
               fontWeight: 800,
-              letterSpacing: '-0.02em',
+              letterSpacing: 0,
               color: 'var(--color-text)',
             }}
           >
@@ -500,7 +500,7 @@ export default function ProductManagement() {
             border: 'none',
             cursor: 'pointer',
             backgroundColor: 'var(--color-brand-600)',
-            color: '#ffffff',
+            color: 'var(--color-on-brand)',
             transition: 'all 0.15s',
             whiteSpace: 'nowrap',
           }}
@@ -582,7 +582,7 @@ export default function ProductManagement() {
                 border: 'none',
                 cursor: 'pointer',
                 backgroundColor: 'var(--color-danger)',
-                color: '#ffffff',
+                color: 'var(--color-on-brand)',
                 transition: 'all 0.15s',
               }}
             >

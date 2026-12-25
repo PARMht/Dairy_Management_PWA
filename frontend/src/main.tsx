@@ -36,15 +36,20 @@ createRoot(rootElement).render(
 );
 
 // ── Splash dismissal ─────────────────────────────────────
-// Total splash animation: 1.8s pour + 0.8s brand reveal = 2.6s
-// We wait 3s (pour + brand reveal + 0.4s pause), then fade out.
+// Canvas liquid fill: ~3.3s fill + brand reveal starts at ~2.3s (70%)
+// Brand reveal: 0.8s animation
+// We wait 4s total (fill + brand + 0.4s pause), then fade out.
 const splash = document.getElementById('splash');
 if (splash) {
   setTimeout(() => {
+    // Stop the canvas animation loop to save CPU
+    if ((window as any).__splashAnimFrameId) {
+      cancelAnimationFrame((window as any).__splashAnimFrameId);
+    }
     splash.classList.add('fade-out');
     setTimeout(() => {
       splash.remove();
       sessionStorage.setItem('splash_shown', '1');
     }, 500); // matches splashFadeOut duration
-  }, 3000);
+  }, 4000);
 }

@@ -118,7 +118,7 @@ function SubEditForm({ customer, products, onSave, onCancel, saving }: SubEditFo
                 cursor: 'pointer',
                 transition: 'all 0.15s',
                 backgroundColor: shift === s ? 'var(--color-brand-600)' : 'var(--color-surface-3)',
-                color: shift === s ? '#ffffff' : 'var(--color-muted)',
+                color: shift === s ? 'var(--color-on-brand)' : 'var(--color-muted)',
               }}
             >
               {s}
@@ -153,7 +153,7 @@ function SubEditForm({ customer, products, onSave, onCancel, saving }: SubEditFo
             border: 'none',
             cursor: saving ? 'not-allowed' : 'pointer',
             backgroundColor: 'var(--color-brand-600)',
-            color: '#ffffff',
+            color: 'var(--color-on-brand)',
             transition: 'all 0.15s',
             opacity: saving ? 0.5 : 1,
           }}
@@ -452,7 +452,7 @@ export default function SubscriberManagement() {
           style={{
             fontSize: '1.875rem',
             fontWeight: 800,
-            letterSpacing: '-0.02em',
+            letterSpacing: 0,
             color: 'var(--color-text)',
           }}
         >
@@ -488,7 +488,7 @@ export default function SubscriberManagement() {
               cursor: 'pointer',
               transition: 'all 0.15s',
               backgroundColor: tab === t_ ? 'var(--color-brand-600)' : 'transparent',
-              color: tab === t_ ? '#ffffff' : 'var(--color-muted)',
+              color: tab === t_ ? 'var(--color-on-brand)' : 'var(--color-muted)',
             }}
           >
             {t_ === 'subscribers' ? `📋 ${t('subscribers.tab_subscribers')}` : `📒 ${t('subscribers.tab_adhoc')}`}
@@ -551,7 +551,7 @@ export default function SubscriberManagement() {
                 border: 'none',
                 cursor: 'pointer',
                 backgroundColor: 'var(--color-danger)',
-                color: '#ffffff',
+                color: 'var(--color-on-brand)',
                 transition: 'all 0.15s',
               }}
             >

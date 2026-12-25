@@ -59,8 +59,8 @@ function ShiftTabs({ activeShift, onSelect }: ShiftTabsProps) {
           className={[
             'px-5 py-2 rounded-lg text-sm font-semibold transition-all duration-200',
             activeShift === shift
-              ? 'bg-[var(--color-brand-600)] text-white shadow-[0_2px_8px_var(--color-shadow-lg)]'
-              : 'text-[var(--color-muted)] hover:text-[var(--color-text)] hover:bg-[var(--color-surface-3)]',
+              ? 'bg-[var(--color-brand-600)] text-[var(--color-on-brand)] shadow-[0_2px_8px_var(--color-shadow-lg)]'
+              : 'text-[var(--color-muted)] hover:text-[var(--color-text)] hover:bg-[var(--color-list-hover)]',
           ].join(' ')}
         >
           {shift}
@@ -437,7 +437,7 @@ export default function DailyRoute() {
             id="confirm-shift-btn"
             onClick={() => void handleConfirmShift()}
             disabled={submitting}
-            className="px-8 py-3 rounded-xl font-bold text-white bg-[var(--color-brand-600)] hover:bg-[var(--color-brand-500)] disabled:opacity-50 disabled:cursor-not-allowed transition-all shadow-[0_4px_12px_var(--color-shadow-lg)] active:scale-95"
+            className="px-8 py-3 rounded-xl font-bold text-[var(--color-on-brand)] bg-[var(--color-brand-600)] hover:bg-[var(--color-brand-500)] disabled:opacity-50 disabled:cursor-not-allowed transition-all shadow-[0_4px_12px_var(--color-shadow-lg)] active:scale-95"
           >
             {submitting
               ? t('route.btn_logging')
